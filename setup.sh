@@ -33,6 +33,10 @@ if [ -x "$PB" ]; then
   $PB -c "Add :CFBundleLocalizations:0 string ar" "$PL" 2>/dev/null || true
   $PB -c "Add :CFBundleLocalizations:1 string en" "$PL" 2>/dev/null || true
   $PB -c "Add :NSPhotoLibraryUsageDescription string 'Choose your commercial register and license files.'" "$PL" 2>/dev/null || true
+  # Purpose strings required by Apple because the file-picker plugin references these APIs (ITMS-90683)
+  $PB -c "Add :NSCameraUsageDescription string 'Take a photo of your commercial register or license to attach it to your account.'" "$PL" 2>/dev/null || true
+  $PB -c "Add :NSMicrophoneUsageDescription string 'Only used if you record a video to attach. The app does not record audio otherwise.'" "$PL" 2>/dev/null || true
+  $PB -c "Add :NSAppleMusicUsageDescription string 'Required by the file picker. The app does not access your music library.'" "$PL" 2>/dev/null || true
   # The app only uses standard HTTPS: answers Apple's export-compliance question automatically
   $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" 2>/dev/null || $PB -c "Set :ITSAppUsesNonExemptEncryption false" "$PL"
   # iPhone only (no iPad screenshots / iPad layout review needed)
