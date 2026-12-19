@@ -86,6 +86,12 @@ class Api {
   }
 
   Future<Json> me() => get('/auth/me');
+
+  /// URL of a real site page (plugin page slug). Signed-in users get a one-time login link.
+  Future<String> webLink(String page) async {
+    final r = await post('/auth/web-link', {'page': page});
+    return (r['url'] ?? '').toString();
+  }
   Future<void> deleteAccount(String p) async {
     await post('/auth/delete', {'password': p});
   }

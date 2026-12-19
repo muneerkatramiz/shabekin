@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'state.dart';
 
 const Map<String, List<String>> _s = {
+  'tab_home': ['الرئيسية', 'Home'],
   'tab_services': ['الخدمات', 'Services'],
   'tab_requests': ['طلباتي', 'My requests'],
   'tab_provider': ['مقدم الخدمة', 'Provider'],

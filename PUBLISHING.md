@@ -41,3 +41,6 @@ Upload the contents of this folder (including `.github`) to a new GitHub reposit
 
 ## iOS via GitHub Actions (no Mac needed)
 See `IOS_PUBLISHING_AR.md` — `.github/workflows/build-ios.yml` builds, signs (cloud-managed) and uploads to TestFlight. Use the latest `shabek-platform` plugin (1.14.x), not 1.5.0.
+
+## v1.1: real website pages inside the app
+The Home tab now shows the real `shabek-home` page of shabekin.net in an in-app WebView (`lib/screens/web_page.dart`), already signed in through `/auth/web-link`. Requests, provider tools, account and account deletion stay native. Android: file upload inside web pages (ID photos) needs an extra Android file-chooser handler (not included yet); iOS works out of the box.
