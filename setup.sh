@@ -33,6 +33,10 @@ if [ -x "$PB" ]; then
   $PB -c "Add :CFBundleLocalizations:0 string ar" "$PL" 2>/dev/null || true
   $PB -c "Add :CFBundleLocalizations:1 string en" "$PL" 2>/dev/null || true
   $PB -c "Add :NSPhotoLibraryUsageDescription string 'Choose your commercial register and license files.'" "$PL" 2>/dev/null || true
+  # The app only uses standard HTTPS: answers Apple's export-compliance question automatically
+  $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" 2>/dev/null || $PB -c "Set :ITSAppUsesNonExemptEncryption false" "$PL"
+  # iPhone only (no iPad screenshots / iPad layout review needed)
+  perl -pi -e 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' ios/Runner.xcodeproj/project.pbxproj
 else
   echo "NOTE: not on macOS - skipping iOS Info.plist edits (see PUBLISHING.md)."
 fi

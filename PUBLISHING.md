@@ -38,3 +38,6 @@ Services (names/modes), requests & statuses, provider approval, offers, vehicles
 
 ## Quick test APK without installing Flutter
 Upload the contents of this folder (including `.github`) to a new GitHub repository, open Actions → "Build APK" → Run workflow. When it finishes, download `shabekin-apk` from the run page and install the APK on an Android phone. (This APK is debug-signed: for testing only, not for Google Play.)
+
+## iOS via GitHub Actions (no Mac needed)
+See `IOS_PUBLISHING_AR.md` — `.github/workflows/build-ios.yml` builds, signs (cloud-managed) and uploads to TestFlight. Use the latest `shabek-platform` plugin (1.14.x), not 1.5.0.
